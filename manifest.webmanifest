@@ -1,0 +1,9 @@
+{
+  "name": "TFT Auto AI Local",
+  "short_name": "TFT Auto AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09111e",
+  "theme_color": "#101827",
+  "description": "Môi trường mô phỏng TFT AI chạy offline"
+}
