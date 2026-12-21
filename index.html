@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>TFT Auto AI Local</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#2b405d;--txt:#eef4ff;--muted:#a8bad1;--blue:#83bfff;--green:#76d6a4;--gold:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#09111e,#14243b);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:18px 0 40px}h1{font-size:26px;margin:5px 0}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.card{background:#142238ed;border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:90px;background:#0c182a;border:1px solid #2b405d;border-radius:12px;padding:10px}.stat b{display:block;font-size:22px;margin-top:3px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{background:var(--blue);color:#071321;border:0;border-radius:11px;padding:13px 10px;font-size:15px;font-weight:750}button.secondary{background:#314965;color:#fff}button.green{background:var(--green)}button:disabled{opacity:.45}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.unit{background:#0b1829;border:1px solid #344e6d;border-radius:10px;padding:9px 5px;text-align:center;min-height:78px}.unit b{display:block;font-size:13px}.unit small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.shop{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.shop button{padding:9px 4px;background:#233b59;color:#f2f6ff;font-size:12px;min-height:65px}.shop button span{display:block;color:var(--gold);margin-top:5px}.log{background:#0a1727;border-radius:10px;padding:10px;max-height:230px;overflow:auto;font-size:13px;line-height:1.5}.log p{margin:4px 0;border-bottom:1px solid #1e3047;padding-bottom:5px}.tag{display:inline-block;border:1px solid #405a79;border-radius:99px;padding:4px 8px;font-size:11px;color:#dcecff;margin:2px}.good{color:var(--green)}.warn{color:var(--gold)}input{width:100%;accent-color:var(--blue)}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}
+</style></head>
+<body><main>
+<div class="muted">BẢN 0.2 · MÔ PHỎNG CHIẾN THUẬT · OFFLINE SAU KHI TẢI LẦN ĐẦU</div>
+<h1>♟ TFT Auto AI Local</h1>
+<p class="muted">AI tự chơi trong môi trường mô phỏng độc lập trên iPhone. Đây chưa phải bot điều khiển TFT Mobile thật và không dùng dữ liệu mùa giải chính thức.</p>
+<section class="card">
+<h2>Trạng thái trận mô phỏng</h2>
+<div class="row">
+<div class="stat">Vòng<b id="round">1</b></div><div class="stat">Máu<b id="hp">100</b></div><div class="stat">Vàng<b id="gold">10</b></div><div class="stat">Cấp<b id="level">3</b></div>
+</div>
+<p class="muted" id="traits"></p>
+<div class="board" id="board"></div>
+</section>
+<section class="card">
+<h2>Cửa hàng mô phỏng</h2><p class="muted">Chạm vào tướng để mua. AI có thể tự quyết định mua/roll/lên cấp.</p>
+<div class="shop" id="shop"></div>
+<div class="btns" style="margin-top:10px">
+<button id="refresh" class="secondary">Roll cửa hàng (2 vàng)</button><button id="xp" class="secondary">Mua XP (4 vàng)</button>
+</div>
+</section>
+<section class="card">
+<h2>Điều khiển AI</h2>
+<div class="btns">
+<button id="ai" class="green">AI tự chơi 1 vòng</button>
+<button id="auto" class="secondary">Tự chơi 10 vòng</button>
+<button id="new" class="secondary">Trận mới</button>
+<button id="train" class="secondary">Tự mô phỏng 100 trận</button>
+</div>
+<div id="summary" class="muted" style="margin-top:10px">Chưa có dữ liệu huấn luyện.</div>
+</section>
+<section class="card"><h2>Nhật ký quyết định</h2><div class="log" id="log"><p>AI đã sẵn sàng. Nhấn “AI tự chơi 1 vòng”.</p></div></section>
+<section class="card"><h2>Giới hạn bản thử nghiệm</h2><p class="muted">Đây là trò chơi mô phỏng nhỏ để phát triển và kiểm thử thuật toán: đội hình, kinh tế, mua tướng và chiến đấu được giản lược. Nó không đọc màn hình TFT thật, không đăng nhập Riot và không điều khiển game. Mô phỏng 100 trận chỉ đánh giá chính sách trong môi trường giả lập này, không chứng minh tỷ lệ thắng ở TFT chính thức.</p></section>
+<div class="footer">TFT Auto AI Local · v0.2 · Không API · Dữ liệu lưu cục bộ trong trình duyệt</div>
+</main><script src="./engine.js"></script></body></html>
